@@ -1,0 +1,18 @@
+# API, comunicação e validação
+httpx>=0.27,<1.0
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.8,<3.0
+websockets>=14,<17
+
+# Sistema local e interface
+psutil>=6,<8
+Pillow>=10,<13
+pystray>=0.19,<1
+
+# Voz local
+numpy>=1.26,<3
+sounddevice>=0.5,<1
+soundfile>=0.12,<1
+faster-whisper>=1.1,<2
+kokoro>=0.9,<1

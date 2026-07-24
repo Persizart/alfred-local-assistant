@@ -1,0 +1,115 @@
+# ==================================================
+# ALFRED — arquivos ignorados pelo Git
+# ==================================================
+
+# Python: cache e arquivos compilados
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+ENV/
+
+# Configurações e segredos
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.key
+*.pem
+*.pfx
+*.p12
+settings.local.json
+config.local.*
+
+# Dados privados e memória do Alfred
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Bancos de dados locais
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Cache de testes e análise
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Empacotamento e builds
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Modelos de IA locais e arquivos pesados
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Arquivos temporários
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.pid
+
+# Logs
+*.log
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# PyCharm e IntelliJ
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# Relatórios e arquivos gerados
+coverage.xml
+junit.xml
+report.html
