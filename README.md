@@ -1,3 +1,5 @@
+<div align="center">
+
 ◉ Alfred
 
 Assistente pessoal local, modular e controlado pelo usuário
