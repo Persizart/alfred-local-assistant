@@ -20,7 +20,7 @@ O objetivo é permitir que o Alfred não apenas responda perguntas, mas também 
 
 O projeto está em desenvolvimento ativo. O núcleo e grande parte do backend já funcionam, enquanto a integração completa da nova interface desktop com a API ainda está sendo finalizada.
 
-Principais recursos
+Principais recursos >
 
 Conversação local usando Qwen3:8B pelo Ollama
 
@@ -60,79 +60,17 @@ Estado
 
 Observação
 
-Núcleo e orquestrador
+Núcleo e orquestrador > Processamento central implementado > Ollama + Qwen3:8B > Modelo local padrão > Memória persistente > Histórico salvo em SQLite > Chat desktop > Comunicação textual disponível
 
-✅
+Voz local com Kokoro > Usada como opção local e fallback > Integração ElevenLabs > Depende de internet, chave válida e plano compatível > API local > Serviços e rotas principais implementados > Agentes e ferramentas
 
-Processamento central implementado
+Estrutura e seleção de agentes implementadas.
 
-Ollama + Qwen3:8B
+Interface desktop em Qt > Integração com a API em andamento > Eventos em tempo real > WebSocket e atualização completa da interface em evolução > Telas secundárias > Algumas conexões com o backend ainda serão concluídas
 
-✅
+RAG e recursos online > Estrutura existente, com expansão gradual das capacidades
 
-Modelo local padrão
-
-Memória persistente
-
-✅
-
-Histórico salvo em SQLite
-
-Chat desktop
-
-✅
-
-Comunicação textual disponível
-
-Voz local com Kokoro
-
-✅
-
-Usada como opção local e fallback
-
-Integração ElevenLabs
-
-✅
-
-Depende de internet, chave válida e plano compatível
-
-API local
-
-✅
-
-Serviços e rotas principais implementados
-
-Agentes e ferramentas
-
-✅
-
-Estrutura e seleção de agentes implementadas
-
-Interface desktop em Qt
-
-🚧
-
-Integração com a API em andamento
-
-Eventos em tempo real
-
-🚧
-
-WebSocket e atualização completa da interface em evolução
-
-Telas secundárias
-
-🚧
-
-Algumas conexões com o backend ainda serão concluídas
-
-RAG e recursos online
-
-🚧
-
-Estrutura existente, com expansão gradual das capacidades
-
-Como o Alfred funciona
+Como o Alfred funciona > 
 
 flowchart TD
     U["Usuário"] --> I["Interface ou voz"]
@@ -178,31 +116,20 @@ local-ai-assistant/
 ├── main.py               # Ponto de entrada principal
 └── requirements.txt      # Dependências Python
 
-Requisitos
+Requisitos obrigatórios > 
 
-Obrigatórios
+- Windows 10 ou superior
+- Python 3.12
+- Ollama instalado
+- Modelo qwen3:8b
+- Recomendados
+- 16 GB de RAM
+- GPU compatível para acelerar a inferência local
+- Microfone para comandos de voz
+- Saída de áudio para respostas faladas
+- Uma GPU dedicada melhora a velocidade, mas a disponibilidade e o desempenho dependem da configuração do Ollama e do hardware utilizado.
 
-Windows 10 ou superior
-
-Python 3.12
-
-Ollama instalado
-
-Modelo qwen3:8b
-
-Recomendados
-
-16 GB de RAM
-
-GPU compatível para acelerar a inferência local
-
-Microfone para comandos de voz
-
-Saída de áudio para respostas faladas
-
-Uma GPU dedicada melhora a velocidade, mas a disponibilidade e o desempenho dependem da configuração do Ollama e do hardware utilizado.
-
-Instalação
+Instalação > 
 
 1. Instale o Python
 
@@ -230,12 +157,6 @@ ollama serve
 
 Abra o PowerShell na pasta do projeto:
 
-cd C:\Users\alexp\Documents\local-ai-assistant
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-Se o PowerShell bloquear a ativação, libere scripts somente para a sessão atual:
-
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .\.venv\Scripts\Activate.ps1
 
@@ -248,27 +169,7 @@ Configuração
 
 O Alfred utiliza as seguintes configurações principais:
 
-Variável
-
-Obrigatória
-
-Valor padrão
-
-Finalidade
-
-ALFRED_MODEL
-
-Não
-
-qwen3:8b
-
-Modelo executado pelo Ollama
-
-ALFRED_OLLAMA_URL
-
-Não
-
-http://localhost:11434/api/chat
+Variável > Obrigatória > Valor padrão > Finalidade > ALFRED_MODEL > qwen3:8b > Modelo executado pelo Ollama > ALFRED_OLLAMA_URL
 
 Endpoint local do Ollama
 
@@ -283,7 +184,7 @@ Autenticação do provedor de voz
 Exemplo de configuração temporária no PowerShell:
 
 $env:ALFRED_MODEL = "qwen3:8b"
-$env:ALFRED_OLLAMA_URL = "http://localhost:11434/api/chat"
+$env:ALFRED_OLLAMA_URL = "http://localhost:1234/api/chat"
 $env:ELEVENLABS_API_KEY = "SUA_CHAVE_AQUI"
 
 Nunca coloque chaves de API diretamente no código ou envie o arquivo .env para um repositório público.
@@ -300,25 +201,9 @@ CLI com voz
 
 A interface de linha de comando integrada à voz disponibiliza:
 
-Comando
+Comando > Função >  /ajuda Exibe os comandos disponíveis > /voz Escuta uma fala, envia ao Alfred e reproduz a resposta > /limpar Apaga o histórico persistente > /sair
 
-Função
-
-/ajuda
-
-Exibe os comandos disponíveis
-
-/voz
-
-Escuta uma fala, envia ao Alfred e reproduz a resposta
-
-/limpar
-
-Apaga o histórico persistente
-
-/sair
-
-Encerra a aplicação
+Encerra a aplicação!
 
 Voz
 
@@ -335,44 +220,44 @@ API local
 A API separa a interface do núcleo e prepara o projeto para diferentes clientes. Atualmente, sua estrutura inclui serviços para:
 
 Chat
-
+ᛎ
 Saúde da aplicação
-
+ᛎ
 Memória
-
+ᛎ
 Modos de operação
-
+ᛎ
 Processos
-
+ᛎ
 Provedores
-
+ᛎ
 Tarefas
-
+ᛎ
 Eventos e comunicação em tempo real
-
+ᛎ
 Essa separação permite evoluir a interface sem reescrever o orquestrador ou os serviços já estabilizados.
-
+ᛎ
 Agentes e ferramentas
-
+ᛎ
 O Alfred pode encaminhar uma solicitação ao componente mais adequado. Entre as ações já previstas na arquitetura estão:
-
+ᛎ
 Abrir aplicações
-
+ᛎ
 Executar comandos autorizados
-
+ᛎ
 Executar códigos e arquivos Python
-
+ᛎ
 Verificar sintaxe Python
-
+ᛎ
 Solicitar esclarecimentos antes de agir
-
+ᛎ
 Consultar informações por agentes web e RAG
-
+ᛎ
 Produzir relatórios de segurança
-
+ᛎ
 O modelo não deve declarar que uma ação foi concluída sem receber uma confirmação real da ferramenta responsável.
 
-Memória
+Memória >
 
 O histórico é armazenado localmente em:
 
@@ -442,9 +327,7 @@ Mudanças devem preservar a separação entre núcleo, API, agentes, ferramentas
 
 Autor
 
-Desenvolvido por Alexandre Persi.
-
-GitHub
+Desenvolvido por Alexandre Persi (☞ﾟヮﾟ)☞.
 
 <div align="center">
 
