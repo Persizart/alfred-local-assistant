@@ -218,7 +218,7 @@ Para usar o ElevenLabs, é necessário configurar ELEVENLABS_API_KEY. Algumas vo
 API local
 
 A API separa a interface do núcleo e prepara o projeto para diferentes clientes. Atualmente, sua estrutura inclui serviços para:
-
+```text
 Chat
 ᛎ
 Saúde da aplicação
@@ -256,7 +256,7 @@ Consultar informações por agentes web e RAG
 Produzir relatórios de segurança
 ᛎ
 O modelo não deve declarar que uma ação foi concluída sem receber uma confirmação real da ferramenta responsável.
-
+```
 Memória >
 
 O histórico é armazenado localmente em:
