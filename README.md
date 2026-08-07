@@ -71,7 +71,7 @@ Interface desktop em Qt > Integração com a API em andamento > Eventos em tempo
 RAG e recursos online > Estrutura existente, com expansão gradual das capacidades
 
 Como o Alfred funciona > 
-
+```text
 flowchart TD
     U["Usuário"] --> I["Interface ou voz"]
     I --> A["API local"]
@@ -83,7 +83,7 @@ flowchart TD
     T --> P["Permissões e segurança"]
     P --> R["Resultado"]
     R --> I
-
+```
 O usuário envia uma mensagem por texto ou voz.
 
 A solicitação chega ao núcleo do Alfred.
@@ -97,7 +97,7 @@ Operações sensíveis passam pelas regras de segurança e autorização.
 O resultado retorna para a interface e pode ser apresentado em texto ou voz.
 
 Arquitetura
-
+```text
 local-ai-assistant/
 ├── app/                  # Inicialização e configurações
 ├── api/                  # API local, rotas, eventos e serviços
@@ -115,7 +115,7 @@ local-ai-assistant/
 ├── tests/                # Testes automatizados
 ├── main.py               # Ponto de entrada principal
 └── requirements.txt      # Dependências Python
-
+```
 Requisitos obrigatórios > 
 
 - Windows 10 ou superior
@@ -182,11 +182,11 @@ Apenas para ElevenLabs
 Autenticação do provedor de voz
 
 Exemplo de configuração temporária no PowerShell:
-
+```text
 $env:ALFRED_MODEL = "qwen3:8b"
 $env:ALFRED_OLLAMA_URL = "http://localhost:1234/api/chat"
 $env:ELEVENLABS_API_KEY = "SUA_CHAVE_AQUI"
-
+```
 Nunca coloque chaves de API diretamente no código ou envie o arquivo .env para um repositório público.
 
 Execução
